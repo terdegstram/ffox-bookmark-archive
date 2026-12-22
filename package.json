@@ -1,0 +1,16 @@
+{
+  "name": "firefox-bookmark-screenshot-scanner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scan Firefox bookmarks and capture page screenshots",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js",
+    "list": "node src/cli.js list",
+    "scan": "node src/cli.js scan"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "playwright": "^1.55.0"
+  }
+}

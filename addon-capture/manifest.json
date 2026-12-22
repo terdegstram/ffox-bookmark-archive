@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Личен архив — снимка към галерията",
+  "version": "0.6.0",
+  "description": "Заснема текущия раздел и го качва към съответния bookmark в локалната галерия.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "permissions": ["tabs", "bookmarks", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Заснеми и качи в галерията",
+    "default_icon": { "48": "icon.svg", "96": "icon.svg" },
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["common.js", "settings.js", "background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "capture-current-tab@tonys.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

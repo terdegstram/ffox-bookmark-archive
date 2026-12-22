@@ -1,0 +1,17 @@
+{
+  "manifest_version": 2,
+  "name": "Личен архив — преглед на bookmarks",
+  "version": "0.1.0",
+  "description": "Преглед и изрично премахване на избрани bookmarks чрез Firefox API.",
+  "permissions": ["bookmarks"],
+  "browser_action": {
+    "default_title": "Преглед на предложенията",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bookmark-review@local-archive.invalid",
+      "strict_min_version": "109.0"
+    }
+  }
+}

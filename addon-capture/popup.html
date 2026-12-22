@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="bg">
+<head><meta charset="utf-8"><title>Снимка към галерията</title>
+<style>
+body{font:14px/1.4 system-ui,sans-serif;width:520px;max-width:90vw;padding:14px;color:#222}
+h1{font-size:18px}p{margin:8px 0}button{padding:8px 12px}button:disabled{opacity:.5}
+#preview{max-width:100%;border:1px solid #ddd;display:block;margin:8px 0}
+#page,#found{overflow-wrap:anywhere;color:#555;font-size:12px}
+</style></head>
+<body>
+<h1>Снимка към галерията</h1>
+<p>Заснема това, което виждаш във Firefox, намира bookmark-а за URL-а и го качва в локалния архив.</p>
+<button id="capture">Заснеми и качи</button>
+<button id="settings">Настройки…</button>
+<p id="status" role="status"></p>
+<img id="preview" alt="Преглед на снимката" hidden>
+<p id="page"></p>
+<p id="found"></p>
+<p><small>Изображението става ръчна версия и основна снимка на картата. Автоматичният статус не се променя.</small></p>
+<script src="common.js"></script><script src="settings.js"></script><script src="capture.js"></script><script src="popup.js"></script>
+</body></html>

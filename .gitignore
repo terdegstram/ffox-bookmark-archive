@@ -1,0 +1,15 @@
+node_modules/
+output/
+.scanner-cache/
+src/chrome-win64/
+src/chrome-win64.zip
+.scanner-profile/
+dist/
+
+# Local secrets and private artifacts
+.env
+*.log
+*.xpi
+
+# Private working notes (remove this line if you want to publish them)
+remindme.md

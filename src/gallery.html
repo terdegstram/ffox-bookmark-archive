@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Моите запазени страници</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#262b36;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}a{color:#5452a3}button{cursor:pointer} :focus-visible{outline:3px solid #8175cf;outline-offset:3px}
+.shell{max-width:1540px;margin:auto;padding:40px 36px 60px}.eyebrow{color:#696578;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.top{display:flex;justify-content:space-between;gap:24px;align-items:center}h1{font-size:clamp(26px,3vw,40px);line-height:1.2;letter-spacing:-1.2px;margin:12px 0}.intro{color:#6c7079;margin:0 0 24px}.local{border:1px solid #dcded6;padding:7px 13px;border-radius:30px;color:#55735f;background:#eef2ea;white-space:nowrap;font-size:13px}.stats{display:flex;gap:28px;padding:8px 0 25px;color:#767985}.stats strong{font-size:23px;color:#363946;margin-right:6px;font-weight:650}
+.toolbar{display:grid;grid-template-columns:minmax(200px,1fr) auto auto auto;gap:12px;background:#fff;padding:16px;border:1px solid #e4e2dc;border-radius:14px;margin-bottom:28px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;color:#777987}input,select{height:42px;border:1px solid #dcdde2;border-radius:8px;background:#fafafa;color:#303441;padding:0 12px;min-width:0}select{max-width:300px}.count{color:#767985;font-size:13px;margin:16px 0}.group-title{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 15px;overflow-wrap:anywhere}.group-title span{color:#848491;background:#e9e7e0;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}.card{background:white;border:1px solid #e1e0da;border-radius:12px;overflow:hidden;box-shadow:0 3px 9px #25233305;min-width:0;transition:box-shadow .15s}.card:hover{box-shadow:0 7px 22px #25233312}.preview{display:block;position:relative;width:100%;aspect-ratio:1440/1000;overflow:hidden;border:0;border-bottom:1px solid #efeee9;padding:0;background:#edeef1;text-align:left}.preview img{display:block;width:100%;height:auto}.preview.diagnostic img{opacity:.65}.missing{display:flex;align-items:center;justify-content:center;flex-direction:column;height:100%;color:#90929d;gap:8px}.missing b{font-size:32px;font-weight:300}.badge{position:absolute;left:12px;bottom:12px;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;background:#ffffffed;box-shadow:0 1px 6px #0001;color:#5b6660}.badge.warn{background:#fff1dd;color:#805b26}.body{padding:17px 18px}.domain{color:#737087;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.title{margin:7px 0 12px;font-size:16px;line-height:1.45;height:46px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}.meta{color:#8a8d96;font-size:12px;display:flex;gap:10px;justify-content:space-between}.folder{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid #efeee9;font-size:12px}.text-button{background:none;border:0;padding:0;color:#5452a3;font-weight:600}.actions a{text-decoration:none;color:#858594}.empty{padding:60px;text-align:center;color:#767985;border:1px dashed #d9d7d0;border-radius:12px}.footer{margin-top:45px;font-size:12px;color:#8a8d96}
+dialog{width:min(1100px,95vw);max-height:94vh;border:0;border-radius:14px;padding:0;background:#f5f4f0;box-shadow:0 15px 80px #0005}dialog::backdrop{background:#222633b8}.modal-bar{position:sticky;top:0;padding:15px 20px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ddd;z-index:1}.modal-bar h2{font-size:16px;margin:0}.modal-bar small{color:#777}.close{border:1px solid #ddd;background:#fafafa;border-radius:7px;padding:6px 12px}#large{display:block;width:100%;height:auto}.modal-note{padding:15px 20px;color:#777}
+@media(max-width:950px){.toolbar{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:24px 20px}.top{align-items:flex-start}}@media(max-width:580px){.grid,.toolbar{grid-template-columns:1fr}.top{display:block}.local{display:inline-block;margin-bottom:16px}.stats{gap:14px;font-size:12px}.stats strong{font-size:20px}select{max-width:100%}}
+</style>
+<style>
+#comparison{width:min(1450px,96vw)}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}.comparison-grid h3{margin:0 0 8px;font-size:15px}.comparison-grid .preview{border:1px solid #ddd;border-radius:8px}.comparison-grid small{display:block;color:#777;margin:8px 0;overflow-wrap:anywhere}.compare-status{padding:0 20px 18px;white-space:pre-wrap}.compare-actions{display:flex;gap:14px;padding:0 20px 20px;align-items:center}.compare-actions button{padding:8px 14px;border:1px solid #ccc;border-radius:7px;background:white}.actions{flex-wrap:wrap}button:disabled{opacity:.5;cursor:wait}@media(max-width:700px){.comparison-grid{grid-template-columns:1fr}}
+.history-controls{display:flex;gap:12px;padding:20px;flex-wrap:wrap}.history-controls select{max-width:100%;flex:1;min-width:200px}.history-note{padding:0 20px 15px;color:#666}
+.review-list{padding:20px;display:grid;gap:12px}.review-item{background:white;border:1px solid #ddd;border-radius:10px;padding:15px}.review-item p{margin:4px 0;color:#666;overflow-wrap:anywhere}.review-actions{display:flex;gap:10px;margin-top:12px}.review-actions button,.review-open{border:1px solid #ccc;border-radius:7px;background:white;padding:7px 12px}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top"><div><div class="eyebrow">Лична библиотека / Firefox bookmarks</div><h1>Моите запазени страници</h1><p class="intro">Визуална памет за нещата, които си струва да запазиш.</p></div><span class="local">● Локален архив</span></div>
+  <div class="stats" id="stats"></div><p><button class="review-open" id="review-open">Предложения за премахване</button></p>
+  <div class="toolbar">
+    <div class="field"><label for="search">Търсене в библиотеката</label><input id="search" type="search" placeholder="Заглавие, сайт или папка…"></div>
+    <div class="field"><label for="group">Групиране</label><select id="group"><option value="folder">По папки във Firefox</option><option value="host">По сайтове</option></select></div>
+    <div class="field"><label for="folder">Папка</label><select id="folder"><option value="">Всички папки</option></select></div>
+    <div class="field"><label for="status">Показване</label><select id="status"><option value="all">Всички записи</option><option value="saved">Със запазена снимка</option><option value="problem">За преглед / с грешка</option></select></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p><div id="results"></div>
+  <p class="footer">Изображенията са локални. „Сравни със сега“ заснема само избрания адрес; „Към сайта ↗“ го отваря. <span id="sync">Данните са от последното генериране на галерията.</span></p>
+</main>
+<dialog id="viewer" aria-labelledby="modal-title"><div class="modal-bar"><div><h2 id="modal-title"></h2><small id="modal-meta"></small></div><button class="close" id="close" aria-label="Затвори снимката">Затвори ×</button></div><img id="large" alt=""><p class="modal-note">Запазено изображение, не жива страница.</p></dialog>
+<dialog id="comparison" aria-labelledby="compare-title">
+ <div class="modal-bar"><h2 id="compare-title">Сравни със сега</h2><button class="close" id="compare-close">Затвори ×</button></div>
+ <div class="comparison-grid"><section><h3>Запазено</h3><div class="preview" id="archive-preview"></div><small id="archive-date"></small></section><section><h3>Текущо състояние</h3><div class="preview" id="current-preview"></div><small id="current-date"></small></section></div>
+ <div class="compare-status" id="compare-status" role="status" aria-live="polite"></div>
+ <div class="compare-actions"><button id="compare-again">Провери отново</button><span>Архивната снимка остава непроменена.</span></div>
+</dialog>
+<dialog id="history-dialog" aria-labelledby="history-title">
+ <div class="modal-bar"><h2 id="history-title">История</h2><button class="close" id="history-close">Затвори ×</button></div>
+ <div class="history-controls"><label for="history-left">Първа проверка</label><select id="history-left"></select><label for="history-right">Втора проверка</label><select id="history-right"></select></div>
+ <div class="comparison-grid"><section><h3>Първа проверка</h3><div class="preview" id="history-image-left"></div><small id="history-meta-left"></small></section><section><h3>Втора проверка</h3><div class="preview" id="history-image-right"></div><small id="history-meta-right"></small></section></div>
+ <p class="history-note" id="history-message" role="status"></p><div class="compare-actions"><button id="history-save">Запази втората снимка като архивна версия</button></div>
+</dialog>
+<dialog id="review-dialog" aria-labelledby="review-title">
+ <div class="modal-bar"><h2 id="review-title">Предложения за премахване</h2><button class="close" id="review-close">Затвори ×</button></div>
+ <p class="history-note">Само списък за преглед. Одобрението не изтрива bookmark от Firefox. HTTP 403 означава отказан достъп, не непременно изтрита страница.</p>
+ <p class="history-note" id="review-message" role="status"></p><div class="compare-actions"><button id="review-export">Изнеси одобрените за Firefox add-on</button></div><div class="review-list" id="review-list"></div>
+</dialog>
+<dialog id="manual-dialog" aria-labelledby="manual-title">
+ <div class="modal-bar"><h2 id="manual-title">Добави снимка ръчно</h2><button class="close" id="manual-close">Затвори ×</button></div>
+ <div style="padding:20px">
+  <strong id="manual-bookmark"></strong><p id="manual-url" style="overflow-wrap:anywhere"></p>
+  <p>Постави снимка с Ctrl+V в този прозорец или избери PNG/JPEG файл.</p>
+  <label for="manual-file">Качи файл:</label> <input id="manual-file" type="file" accept="image/png,image/jpeg">
+  <canvas id="manual-preview" aria-label="Превю на снимката" role="img" style="display:block;max-width:100%;max-height:55vh;object-fit:contain;margin:12px auto" hidden></canvas>
+  <p id="manual-message" role="status"></p>
+  <button class="close" id="manual-save" disabled>Запази в архива</button>
+ </div>
+</dialog>
+<script>
+let items = /*__BOOKMARK_DATA__*/[];
+const $ = id => document.getElementById(id);
+const el = (tag, className, text) => { const node=document.createElement(tag); if(className)node.className=className; if(text!==undefined)node.textContent=text; return node; };
+const date = value => { const d=new Date(value); return value && !Number.isNaN(d.valueOf()) ? d.toLocaleDateString('bg-BG') : 'Без дата'; };
+const labels = {success:'Запазена снимка',challenge:'Проверка за човек',http_error:'HTTP грешка',timeout:'Изтекло време',loading_timeout:'Незавършило зареждане',navigation_error:'Грешка при отваряне',error:'Грешка',interrupted:'Прекъсната проверка',network_unavailable:'Проблем с връзката',removed:'Съобщение за изтриване / отказ'};
+const saved = item => Boolean(item.image && !item.diagnostic);
+function updateControls(){
+const chosen=$('folder').value;$('stats').replaceChildren();$('folder').replaceChildren(new Option('Всички папки',''));
+for(const [value,label] of [[items.length,'записа'],[items.filter(saved).length,'снимки'],[new Set(items.map(i=>i.host).filter(Boolean)).size,'сайта']]){const n=el('div');n.append(el('strong','',value),document.createTextNode(label));$('stats').append(n);}
+for(const folder of [...new Set(items.map(i=>i.folder))]){const o=el('option','',folder);o.value=folder;$('folder').append(o);}
+if(items.some(i=>i.folder===chosen))$('folder').value=chosen;
+}
+function openImage(item){$('large').src=item.image;$('large').alt=item.title;$('modal-title').textContent=item.title;$('modal-meta').textContent=(item.manual?'Добавена ръчно · ':item.diagnostic?'Диагностична снимка · ':'Архивна снимка · ')+date(item.date);$('viewer').showModal();$('viewer').scrollTop=0;}
+function card(item){
+ const article=el('article','card');
+ const preview=el(item.image?'button':'div','preview'+(item.diagnostic?' diagnostic':''));
+ if(item.image){preview.setAttribute('aria-label','Отвори снимка: '+item.title);const img=el('img');img.src=item.image;img.alt=item.title;img.loading='lazy';img.decoding='async';preview.append(img);preview.onclick=()=>openImage(item);}
+ else{const missing=el('div','missing');missing.append(el('b','','▧'),el('span','','Няма запазено изображение'));preview.append(missing);}
+ preview.append(el('span','badge'+(item.status!=='success'||item.diagnostic?' warn':''),item.deletionState==='deleted'?'Премахнат bookmark · архивът е запазен':item.manual?'Добавена ръчно · '+(labels[item.status]??item.status):item.diagnostic?'Диагностична снимка':labels[item.status]??item.status));
+ const body=el('div','body');body.append(el('div','domain',item.host||'Неизвестен сайт'));const title=el('h3','title',item.title);title.title=item.title;body.append(title);
+ const meta=el('div','meta');const folder=el('span','folder',item.folder);folder.title=item.folder;meta.append(folder,el('span','',date(item.date)));body.append(meta);
+  const actions=el('div','actions');if(item.image){const view=el('button','text-button','Разгледай снимката');view.onclick=()=>openImage(item);actions.append(view);}else actions.append(el('span','','За повторна проверка'));
+ if(item.id&&item.url&&location.protocol==='http:'){const compare=el('button','text-button','Сравни със сега');compare.onclick=()=>openComparison(item);actions.append(compare);}
+ if(item.id&&location.protocol==='http:'){const history=el('button','text-button','История');history.onclick=()=>openHistory(item);actions.append(history);}
+ if(item.id&&location.protocol==='http:'){const manual=el('button','text-button','Добави снимка ръчно');manual.onclick=()=>openManualImage(item);actions.append(manual);}
+ if(item.url){const link=el('a','','Към сайта ↗');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);}body.append(actions);article.append(preview,body);if(item.error)preview.title=item.error;return article;
+}
+function render(){
+ const q=$('search').value.trim().toLocaleLowerCase();const mode=$('group').value;
+ const filtered=items.filter(i=>(!q||[i.title,i.url,i.folder].join(' ').toLocaleLowerCase().includes(q))&&(!$('folder').value||i.folder===$('folder').value)&&($('status').value==='all'||($('status').value==='saved'?saved(i):i.status!=='success'||!saved(i))));
+ $('count').textContent=filtered.length+' от '+items.length+' записа';$('results').replaceChildren();
+ if(!filtered.length){$('results').append(el('div','empty','Няма записи за избраните филтри.'));return;}
+ const groups=new Map();for(const item of filtered){const key=mode==='host'?item.host||'Неизвестен сайт':item.folder;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+ const entries=[...groups];if(mode==='host')entries.sort(([a],[b])=>a.localeCompare(b));
+ for(const [name,group]of entries){const section=el('section');const heading=el('h2','group-title',name);heading.append(el('span','',group.length));const grid=el('div','grid');if(mode==='folder')group.sort((a,b)=>a.position-b.position);for(const item of group)grid.append(card(item));section.append(heading,grid);$('results').append(section);}
+}
+for(const id of ['search','group','folder','status'])$(id).addEventListener(id==='search'?'input':'change',render);
+$('close').onclick=()=>$('viewer').close();$('viewer').addEventListener('click',e=>{if(e.target===$('viewer')){const r=$('viewer').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('viewer').close();}});
+let comparisonItem=null, comparisonTimer, comparisonGeneration=0;
+const phases={queued:'Изчаква реда си…',browser:'Подготвя браузъра…',loading:'Зарежда страницата…',protection:'Изчаква защитата на сайта…',readiness:'Изчаква съдържанието и изображенията…',screenshot:'Заснема началния екран…'};
+function previewInto(id,image,title){const box=$(id);box.replaceChildren();if(image){const img=el('img');img.src=image;img.alt=title;box.append(img);}else box.append(el('div','missing','Няма изображение'));}
+function displayComparison(job){
+ const running=job.state==='queued'||job.state==='running';$('compare-again').disabled=running;
+ if(running){$('compare-status').textContent=phases[job.progress]||'Проверява се…';return;}
+ if(job.state==='failed'){$('compare-status').textContent='Проверката не завърши: '+job.error;return;}
+ if(job.state!=='done'){$('compare-status').textContent='Няма предишна моментна проверка.';return;}
+ const r=job.result;previewInto('current-preview',r.image?r.image+'?v='+encodeURIComponent(r.date):null,r.title||comparisonItem.title);
+ $('current-date').textContent=(r.diagnostic?'Диагностично изображение · ':'')+(r.date?new Date(r.date).toLocaleString('bg-BG'):'');
+ let message=labels[r.status]||r.status;if(r.httpStatus)message+=' · HTTP '+r.httpStatus;
+ if(r.httpStatus===404)message+=' — Страницата не е намерена.';
+ if(r.status==='challenge'||r.httpStatus===403)message+=' — Достъпът е ограничен; това не означава, че страницата липсва. Може да е необходима проверка във видим браузър.';
+ if(r.error)message+='\n'+r.error;$('compare-status').textContent=message;
+}
+async function pollComparison(generation){
+ if(generation!==comparisonGeneration||!$('comparison').open)return;
+ try{const response=await fetch('/api/checks/'+comparisonItem.id,{cache:'no-store'});if(!response.ok)throw new Error('Няма връзка със сървъра');const job=await response.json();if(generation!==comparisonGeneration)return;displayComparison(job);if(['queued','running'].includes(job.state))comparisonTimer=setTimeout(()=>pollComparison(generation),1000);}
+ catch(error){if(generation===comparisonGeneration){$('compare-status').textContent=error.message;$('compare-again').disabled=false;}}
+}
+async function requestComparison(){
+ clearTimeout(comparisonTimer);const generation=++comparisonGeneration;$('compare-again').disabled=true;$('compare-status').textContent='Заявява проверка…';
+ try{const response=await fetch('/api/checks/'+comparisonItem.id,{method:'POST',headers:{'X-Gallery-Request':'compare'}});if(!response.ok)throw new Error('Не може да се стартира проверката ('+response.status+').');const job=await response.json();if(generation!==comparisonGeneration)return;displayComparison(job);comparisonTimer=setTimeout(()=>pollComparison(generation),500);}
+ catch(error){if(generation===comparisonGeneration){$('compare-status').textContent=error.message;$('compare-again').disabled=false;}}
+}
+async function openComparison(item){
+ comparisonItem=item;clearTimeout(comparisonTimer);const generation=++comparisonGeneration;
+ $('compare-title').textContent=item.title;previewInto('archive-preview',item.image,item.title);$('archive-date').textContent=(item.diagnostic?'Диагностична снимка · ':'Архив · ')+date(item.date);previewInto('current-preview',null,'');$('current-date').textContent='';$('compare-status').textContent='Зарежда последната проверка…';$('compare-again').disabled=true;$('comparison').showModal();
+ try{const response=await fetch('/api/checks/'+item.id);if(!response.ok)throw new Error();const job=await response.json();if(generation!==comparisonGeneration)return;if(job.state==='idle')await requestComparison();else{displayComparison(job);if(['queued','running'].includes(job.state))comparisonTimer=setTimeout(()=>pollComparison(generation),500);}}
+ catch{if(generation===comparisonGeneration){$('compare-status').textContent='Не може да се зареди проверката.';$('compare-again').disabled=false;}}
+}
+$('compare-again').onclick=requestComparison;$('compare-close').onclick=()=>$('comparison').close();$('comparison').addEventListener('close',()=>{comparisonGeneration++;clearTimeout(comparisonTimer);});
+let historyItem, historyEntries=[];
+const timestamp = value => value && !Number.isNaN(new Date(value).valueOf()) ? new Date(value).toLocaleString('bg-BG') : 'Без дата';
+function historyLabel(entry){return timestamp(entry.checkedAt)+' · '+(entry.source==='manual'?'Добавена ръчно':(entry.category==='comparison'?'Моментна проверка':'Архив')+' · '+(labels[entry.status]||entry.status))+(entry.httpStatus?' · HTTP '+entry.httpStatus:'');}
+function showHistorySelection(side){
+ const entry=historyEntries[Number($('history-'+side).value)];const box=$('history-image-'+side);
+ if(!entry){box.replaceChildren(el('div','missing','Няма проверка'));$('history-meta-'+side).textContent='';return;}
+ previewInto('history-image-'+side,entry.image||entry.diagnosticImage,entry.status);
+ $('history-meta-'+side).textContent=historyLabel(entry)+(entry.diagnosticImage&&!entry.image?' · Диагностична снимка':'')+(entry.error?' · '+entry.error:'');
+}
+function updateHistory(){showHistorySelection('left');showHistorySelection('right');const entry=historyEntries[Number($('history-right').value)];$('history-save').disabled=!(entry&&entry.category==='comparison'&&entry.status==='success'&&entry.image&&entry.source!=='legacy');}
+async function openHistory(item){
+ historyItem=item;$('history-title').textContent='История: '+item.title;$('history-message').textContent='Зареждане…';$('history-dialog').showModal();
+ try{const response=await fetch('/api/history/'+item.id);if(!response.ok)throw new Error('Не може да се зареди историята.');historyEntries=await response.json();
+ for(const side of ['left','right']){const select=$('history-'+side);select.replaceChildren();historyEntries.forEach((entry,index)=>select.add(new Option(historyLabel(entry),String(index))));}
+ if(historyEntries.length>1)$('history-left').value='1';$('history-right').value='0';updateHistory();$('history-message').textContent=historyEntries.length?'Избери две проверки за сравнение.':'Все още няма запазени проверки.';
+ }catch(error){$('history-message').textContent=error.message;$('history-save').disabled=true;}
+}
+for(const side of ['left','right'])$('history-'+side).onchange=updateHistory;
+$('history-close').onclick=()=>$('history-dialog').close();
+$('history-save').onclick=async()=>{
+ const entry=historyEntries[Number($('history-right').value)];if(!entry)return;
+ $('history-save').disabled=true;$('history-message').textContent='Запазване…';
+ try{const response=await fetch('/api/history/'+historyItem.id+'/'+entry.id+'/save',{method:'POST',headers:{'X-Gallery-Request':'compare'}});if(!response.ok)throw new Error('Неуспешно запазване. Провери дали скенерът не работи.');
+ $('history-message').textContent='Снимката е запазена като архивна версия. Затвори и отвори историята за обновяване.';
+ }catch(error){$('history-message').textContent=error.message;$('history-save').disabled=false;}
+};
+$('review-close').onclick=()=>$('review-dialog').close();
+async function loadReviews(){
+ $('review-message').textContent='Зареждане…';
+ try{
+  const response=await fetch('/api/removal-review',{cache:'no-store'});if(!response.ok)throw new Error('Списъкът не може да се зареди.');
+  const reviews=await response.json();$('review-list').replaceChildren();
+  $('review-message').textContent=reviews.length?reviews.length+' предложения / решения':'Няма предложения. Новите проверки ги добавят автоматично.';
+  const stateLabels={pending:'За преглед',approved:'Одобрено за бъдещо премахване',rejected:'Отхвърлено',stale:'Неактуално след нова проверка'};
+  const reasons={http_403:'HTTP 403 — отказан достъп',message_403:'Съобщение за 403',listing_deleted:'Съобщение за изтрита обява'};
+  for(const entry of reviews){
+   const card=el('article','review-item');card.append(el('strong','',entry.title||entry.url),el('p','',entry.url),el('p','',entry.folder||''),el('p','',(stateLabels[entry.state]||entry.state)+' · '+(reasons[entry.reason]||entry.reason)+' · '+timestamp(entry.checkedAt)));
+   if(entry.state==='pending'){
+    const actions=el('div','review-actions');for(const [decision,label] of [['approved','Одобри за премахване'],['rejected','Запази bookmark-а']]){
+     const button=el('button','',label);button.onclick=async()=>{
+      for(const b of actions.querySelectorAll('button'))b.disabled=true;
+      try{const r=await fetch('/api/removal-review/'+entry.id,{method:'POST',headers:{'Content-Type':'application/json','X-Gallery-Request':'review'},body:JSON.stringify({decision,checkedAt:entry.checkedAt})});if(!r.ok)throw new Error(await r.text());await loadReviews();}
+      catch(error){$('review-message').textContent=error.message;for(const b of actions.querySelectorAll('button'))b.disabled=false;}
+     };actions.append(button);
+    }card.append(actions);
+   }$('review-list').append(card);
+  }
+ }catch(error){$('review-message').textContent=error.message;}
+}
+$('review-open').onclick=()=>{$('review-dialog').showModal();loadReviews();};
+$('review-export').onclick=async()=>{
+ try{const response=await fetch('/api/removal-export',{cache:'no-store'});if(!response.ok)throw new Error('Не може да се изнесе списъкът.');const data=await response.json();if(!data.bookmarks.length)throw new Error('Няма одобрени предложения за изнасяне.');
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='approved-bookmark-removals.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);$('review-message').textContent='Списъкът е изнесен. Във Firefox add-on избери файла и прегледай отново записите.';
+ }catch(error){$('review-message').textContent=error.message;}
+};
+let manualItem, manualPng, manualGeneration=0, manualSaving=false;
+const manualLimit=16*1024*1024;
+function resetManualImage(){
+ manualGeneration++;manualPng=null;$('manual-save').disabled=true;
+ const canvas=$('manual-preview');canvas.hidden=true;canvas.width=0;canvas.height=0;
+}
+function openManualImage(item){
+ resetManualImage();manualItem=item;$('manual-file').value='';
+ $('manual-bookmark').textContent=item.title;$('manual-url').textContent=item.url;
+ $('manual-message').textContent='Снимката няма да се запише, докато не потвърдиш.';
+ $('manual-dialog').showModal();
+}
+async function prepareManualImage(file){
+ if(manualSaving)return;
+ resetManualImage();const generation=manualGeneration;
+ let bitmap;
+ try{
+  if(!['image/png','image/jpeg'].includes(file.type)||file.size>manualLimit)throw new Error('Избери PNG/JPEG до 16 MiB.');
+  $('manual-message').textContent='Подготвя превю…';
+  bitmap=await createImageBitmap(file);
+  if(generation!==manualGeneration)return;
+  if(bitmap.width>8192||bitmap.height>8192||bitmap.width*bitmap.height>24000000)throw new Error('Изображението е прекалено голямо. Изрежи нужната област и опитай отново.');
+  const canvas=$('manual-preview');canvas.width=bitmap.width;canvas.height=bitmap.height;
+  canvas.getContext('2d').drawImage(bitmap,0,0);
+  const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(generation!==manualGeneration)return;
+  if(!png||png.size>manualLimit)throw new Error('Готовото PNG надхвърля 16 MiB. Изрежи нужната област.');
+  manualPng=png;canvas.hidden=false;$('manual-save').disabled=false;
+  $('manual-message').textContent='Провери изображението и натисни „Запази в архива“.';
+ }catch(error){if(generation===manualGeneration)$('manual-message').textContent='Няма готово превю: '+error.message;}
+ finally{bitmap?.close();}
+}
+$('manual-file').onchange=event=>{const file=event.target.files[0];if(file)prepareManualImage(file);};
+$('manual-dialog').addEventListener('paste',event=>{
+ const file=[...event.clipboardData.files].find(item=>item.type.startsWith('image/'));
+ if(file){event.preventDefault();prepareManualImage(file);}
+});
+$('manual-close').onclick=()=>$('manual-dialog').close();
+$('manual-dialog').addEventListener('cancel',event=>{if(manualSaving)event.preventDefault();});
+$('manual-dialog').addEventListener('close',resetManualImage);
+$('manual-save').onclick=async()=>{
+ if(!manualPng||manualSaving)return;
+ manualSaving=true;
+ for(const id of ['manual-close','manual-file','manual-save'])$(id).disabled=true;
+ $('manual-message').textContent='Запазва снимката…';
+ try{
+  const response=await fetch('/api/manual-image/'+manualItem.id,{method:'POST',headers:{'Content-Type':'image/png','X-Gallery-Request':'manual-image'},body:manualPng});
+  if(!response.ok)throw new Error(await response.text());
+  manualPng=null;
+  $('manual-message').textContent='Запазена като основна снимка. Предишните версии остават в „История“.';
+ }catch(error){$('manual-message').textContent=error.message;}
+ finally{
+  manualSaving=false;$('manual-close').disabled=false;$('manual-file').disabled=false;
+  $('manual-save').disabled=!manualPng;
+ }
+};
+updateControls();render();
+if(location.protocol==='http:'||location.protocol==='https:'){
+ let last=JSON.stringify(items);
+ async function refresh(){
+  try{const response=await fetch('/api/bookmarks',{cache:'no-store'});if(!response.ok)throw new Error('unavailable');const data=await response.json();if(!Array.isArray(data))throw new Error('invalid');const next=JSON.stringify(data);if(next!==last){items=data;last=next;updateControls();render();}$('sync').textContent='Автоматично обновяване · '+new Date().toLocaleTimeString('bg-BG');}
+  catch{$('sync').textContent='Няма връзка с данните. Показана е последната заредена версия.';}
+  finally{setTimeout(refresh,5000);}
+ }
+ refresh();
+}
+</script>
+</body>
+</html>
